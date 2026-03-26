@@ -1,65 +1,38 @@
-import Image from "next/image";
+import { CarouselStudio } from "@/components/carousel-studio";
+import { defaultOpenAIModel } from "@/lib/openai";
 
 export default function Home() {
+  const isConfigured = Boolean(process.env.OPENAI_API_KEY);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+    <main className="mx-auto flex min-h-screen w-full max-w-[1920px] flex-col px-3 py-3 sm:px-4 lg:px-5 lg:py-4">
+      <section className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#050705] px-4 py-4 shadow-[0_32px_120px_rgba(0,0,0,0.55)] sm:px-6 sm:py-5 lg:min-h-[calc(100svh-2rem)] lg:px-8 lg:py-6">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(78,172,102,0.18),_transparent_30%),radial-gradient(circle_at_bottom_right,_rgba(37,108,56,0.16),_transparent_28%)]" />
+        <div className="relative flex h-full flex-col">
+          <div className="grid gap-4 pb-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,0.9fr)] lg:items-end lg:pb-5">
+            <div className="flex flex-col gap-3">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#79d98c]">
+              Publication Studio
+              </p>
+              <h1 className="max-w-5xl font-sans text-3xl leading-[0.92] font-semibold tracking-[-0.05em] text-white sm:text-4xl lg:text-5xl">
+                Carruseles con IA.
+                <span className="block text-[#79d98c]">Negro, verde y listos para publicar.</span>
+              </h1>
+            </div>
+            <p className="max-w-2xl text-sm leading-6 text-[#a8b7aa] sm:text-[15px] sm:leading-7 lg:justify-self-end lg:text-right">
+              Escribe el prompt, revisa cada slide en una preview clara y exporta
+              el lote final sin bajar de mas.
+            </p>
+          </div>
+
+          <div className="flex-1">
+            <CarouselStudio
+              isConfigured={isConfigured}
+              modelLabel={defaultOpenAIModel}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }
