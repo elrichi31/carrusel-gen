@@ -1,11 +1,33 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import {
+  Bebas_Neue,
+  Cormorant_Garamond,
+  Geist,
+  Space_Grotesk,
+} from "next/font/google";
 
 import "./globals.css";
 
 const geist = Geist({
   subsets: ["latin"],
   variable: "--font-geist-sans",
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  variable: "--font-cormorant",
+  weight: ["400", "500", "600", "700"],
+});
+
+const bebas = Bebas_Neue({
+  subsets: ["latin"],
+  variable: "--font-bebas",
+  weight: "400",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
 });
 
 export const metadata: Metadata = {
@@ -20,7 +42,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${geist.variable} dark h-full antialiased`}>
+    <html
+      lang="es"
+      className={`${geist.variable} ${cormorant.variable} ${bebas.variable} ${spaceGrotesk.variable} dark h-full antialiased`}
+    >
       <body className="min-h-full">{children}</body>
     </html>
   );

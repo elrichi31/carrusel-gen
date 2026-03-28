@@ -18,7 +18,7 @@ export const sampleCarousel: CarouselData = {
     {
       type: "cover",
       eyebrow: "Studio preview",
-      title: "Tu prompt entra. Tu carrusel sale con narrativa y diseno.",
+      title: "Tu prompt entra. Tu carrusel sale con mas impacto visual.",
       description:
         "Escribe una idea, deja que la IA estructure el mensaje y revisa el resultado en un preview tipo Instagram.",
       bullets: ["Hook claro", "Desarrollo visual", "Cierre con CTA"],
@@ -70,11 +70,11 @@ export const sampleCarousel: CarouselData = {
     {
       type: "cta",
       eyebrow: "Siguiente paso",
-      title: "Escribe un prompt real y genera tu primer carrusel.",
+      title: "Escribe un prompt real y convierte la idea en una pieza mas fuerte.",
       description:
         "Ejemplo: crea un carrusel de 5 slides sobre como vender servicios de diseno por Instagram sin sonar generico.",
       bullets: ["Genera", "Revisa", "Exporta"],
-      highlight: "publica hoy",
+      highlight: "hazlo claro",
       metricValue: "",
       metricLabel: "",
       quote: "Pruébalo con una oferta real de tu negocio.",
